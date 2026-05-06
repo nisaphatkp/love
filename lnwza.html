@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>รักพี่ไหมน้อง</title>
+<style>
+    body {
+        text-align: center;
+        background: #ffe6f0;
+        font-family: Arial;
+        margin-top: 150px;
+    }
+
+    h1 {
+        font-size: 40px;
+    }
+
+    button {
+        padding: 10px 20px;
+        font-size: 20px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        margin: 10px;
+    }
+
+    .love {
+        background: #ff4d88;
+        color: white;
+    }
+
+    .no {
+        background: #999;
+        color: white;
+    }
+</style>
+</head>
+<body>
+
+<h1 id="question">รักพี่ไหมน้อง</h1>
+
+<div id="buttons">
+    <button class="love" onclick="goStep2()">รักมากๆ</button>
+    <button class="no" id="noBtn">รักนิดนึง</button>
+</div>
+
+<script>
+let noBtn = document.getElementById("noBtn");
+
+// ปุ่ม "รักนิดนึง" หนี+ดิ้น
+noBtn?.addEventListener("mouseover", function() {
+    let x = Math.random() * (window.innerWidth - 100);
+    let y = Math.random() * (window.innerHeight - 50);
+    noBtn.style.position = "absolute";
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+// STEP 2
+function goStep2(){
+    document.getElementById("question").innerText = "รักจริงอ๊ะป่าวอ้วน";
+    document.getElementById("buttons").innerHTML = `
+        <button class="love" id="realBtn" onclick="goStep3()">จริง</button>
+        <button class="no" onclick="growReal()">ไม่จริง</button>
+    `;
+}
+
+// ทำให้ปุ่ม "จริง" ใหญ่ขึ้น
+function growReal(){
+    let realBtn = document.getElementById("realBtn");
+    let size = parseInt(window.getComputedStyle(realBtn).fontSize);
+    realBtn.style.fontSize = (size + 10) + "px";
+}
+
+// STEP 3
+function goStep3(){
+    document.getElementById("question").innerText = "ที่สุดเลยมั้ยจ๊ะงี้";
+    document.getElementById("buttons").innerHTML = `
+        <button class="love" onclick="endGame()">ที่สุดเรยละจ้า</button>
+        <button class="no" id="angryBtn">กาก</button>
+    `;
+
+    // ผูก event ให้ปุ่ม "กาก"
+    let btn = document.getElementById("angryBtn");
+    btn.addEventListener("mouseover", angryMode);
+    btn.addEventListener("click", angryMode);
+}
+
+// ฟังก์ชันปุ่มกาก (ดิ้น + โกรธ)
+function angryMode(){
+    let btn = document.getElementById("angryBtn");
+    let loveBtn = document.querySelector(".love"); // ปุ่ม "ที่สุดเรยละจ้า"
+
+    // 😡 เพิ่มอิโมจิสะสม
+    for(let i = 0; i < 10; i++){
+        let angry = document.createElement("div");
+        angry.innerText = "😡";
+        angry.style.position = "fixed";
+        angry.style.left = (Math.random() * window.innerWidth) + "px";
+        angry.style.top = (Math.random() * window.innerHeight) + "px";
+        angry.style.fontSize = (20 + Math.random() * 40) + "px";
+        angry.style.zIndex = "1";
+
+        document.body.appendChild(angry);
+    }
+
+    // 💖 ขยายไซส์ปุ่ม "ที่สุดเรยละจ้า"
+    let size = parseInt(window.getComputedStyle(loveBtn).fontSize);
+    loveBtn.style.fontSize = (size + 5) + "px";
+
+    // 📳 สั่นปุ่ม
+    loveBtn.animate([
+        { transform: "translate(0px, 0px)" },
+        { transform: "translate(4px, -4px)" },
+        { transform: "translate(-4px, 4px)" },
+        { transform: "translate(0px, 0px)" }
+    ], {
+        duration: 200,
+        iterations: 3
+    });
+
+    // 🌀 ปุ่ม "กาก" หนี
+    let x = Math.random() * (window.innerWidth - 100);
+    let y = Math.random() * (window.innerHeight - 50);
+
+    btn.style.position = "absolute";
+    btn.style.left = x + "px";
+    btn.style.top = y + "px";
+
+    btn.style.transform = "rotate(" + (Math.random() * 360) + "deg)";
+}
+// จบเกม
+function endGame(){
+    document.body.innerHTML = "<h1>รักนะอ้วน</h1>";
+}
+</script>
+
+</body>
+</html>
